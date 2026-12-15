@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초록골목 — 월하도사: 슬롯 디펜스</title>
+<meta name="description" content="1인 개발 게임 스튜디오 초록골목. 한국 요괴 슬롯 디펜스 '월하도사', 달토끼의 검 강화 '달빛 대장간'.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="월하도사: 슬롯 디펜스 — 초록골목">
+<meta property="og:description" content="부적 슬롯을 돌려 요괴 행렬을 막아라. 한국 요괴 30종 · 무료 · iOS / Android">
+<meta property="og:image" content="https://kkangho0101.github.io/assets/og.jpg">
+<meta property="og:url" content="https://kkangho0101.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1028">
+<link rel="icon" href="assets/wolhadosa-icon.webp">
+<style>
+:root{--night:#0d1028;--night2:#151a3c;--panel:#1b2148;--line:#2f3668;--gold:#f4c448;--cream:#f5ecd6;--mute:#a9a8c4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--cream);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.serif{font-family:"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo","Batang",serif}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+[data-lang=ko] [lang=en],[data-lang=en] [lang=ko]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:absolute;inset:0 0 auto 0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-weight:900;font-size:20px;letter-spacing:.04em;color:var(--gold);text-decoration:none}
+.brand small{font-family:system-ui,sans-serif;font-weight:400;font-size:11px;letter-spacing:.16em;color:var(--mute);margin-left:8px}
+.langs{display:flex;gap:4px;background:rgba(13,16,40,.6);border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{all:unset;cursor:pointer;font-size:13px;padding:4px 12px;border-radius:999px;color:var(--mute)}
+.langs button[aria-pressed=true]{background:var(--gold);color:#1a1405;font-weight:700}
+.langs button:focus-visible,.store:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.hero{position:relative;overflow:hidden;min-height:min(820px,100svh);display:flex;align-items:center;padding:88px 0 56px}
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/wolhadosa-hero.webp) 0 12%/auto 150% no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,16,40,0) 22%,rgba(13,16,40,.88) 50%,var(--night) 66%),linear-gradient(180deg,rgba(13,16,40,.5) 0,rgba(13,16,40,0) 22%,rgba(13,16,40,0) 70%,var(--night) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;display:flex;justify-content:flex-end}
+.pitch{width:min(460px,100%);text-align:center}
+.pitch .logo{width:min(400px,86%);margin:0 auto -6px}
+.sub{font-weight:900;font-size:clamp(26px,5vw,36px);letter-spacing:.22em;color:var(--gold);margin:0 0 14px;text-indent:.22em}
+[data-lang=en] .sub{letter-spacing:.12em;text-indent:.12em;font-size:clamp(22px,4.4vw,30px)}
+.tag{font-size:clamp(17px,2.6vw,20px);font-weight:600;margin:0 0 6px}
+.meta{font-size:14px;color:var(--mute);margin:0 0 26px}
+.stores{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.store{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:168px;padding:10px 20px;border-radius:14px;text-decoration:none;background:linear-gradient(180deg,#ffd76a,#e6ae35);color:#1a1405;box-shadow:0 6px 0 #9a6f14,0 14px 28px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s}
+.store:hover{transform:translateY(-2px);box-shadow:0 8px 0 #9a6f14,0 18px 32px rgba(0,0,0,.5)}
+.store:active{transform:translateY(4px);box-shadow:0 2px 0 #9a6f14}
+.store small{font-size:11px;font-weight:600;opacity:.75;line-height:1.2}
+.store b{font-size:19px;line-height:1.25}
+.store.soon{background:var(--panel);color:var(--mute);box-shadow:inset 0 0 0 1px var(--line);cursor:default;pointer-events:none}
+.store.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px var(--line)}
+.store.ghost:hover{box-shadow:inset 0 0 0 1px var(--gold);transform:none}
+.note{margin:16px 0 0;font-size:14px;color:var(--gold)}
+.note:empty{display:none}
+
+section{padding:64px 0}
+h2{font-size:clamp(24px,4vw,32px);font-weight:900;margin:0 0 8px;color:var(--cream)}
+.lead{color:var(--mute);margin:0 0 28px;max-width:640px}
+.shots{display:grid;grid-auto-flow:column;grid-auto-columns:min(62vw,240px);gap:16px;overflow-x:auto;padding:4px 20px 18px;margin:0 -20px;scroll-snap-type:x mandatory;scrollbar-color:var(--line) transparent}
+.shots img{width:100%;border-radius:18px;border:1px solid var(--line);scroll-snap-align:start;aspect-ratio:9/16;object-fit:cover;background:var(--night2)}
+@media(min-width:1080px){.shots{grid-auto-columns:1fr;overflow:visible}}
+.feats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:34px 0 0;padding:0;list-style:none}
+.feats li{background:var(--night2);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.feats b{display:block;color:var(--gold);font-size:17px;margin-bottom:4px}
+.feats li>span{color:var(--mute);font-size:15px}
+
+.more{background:linear-gradient(180deg,var(--night),#0a0c1f)}
+.game{display:grid;grid-template-columns:1.15fr 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--night2)}
+.game .art{object-fit:cover;width:100%;height:100%;min-height:220px}
+.game .body{padding:28px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.game .head{display:flex;align-items:center;gap:14px}
+.game .head img{width:60px;height:60px;border-radius:14px;flex:none}
+.game h3{margin:0;font-size:24px;font-weight:900}
+.game p{margin:0;color:var(--mute)}
+.game .stores{justify-content:flex-start;margin-top:10px}
+.game .store{min-width:0;padding:8px 16px}
+.game .store b{font-size:16px}
+@media(max-width:760px){
+  .hero{align-items:flex-end;min-height:100svh;padding-bottom:40px}
+  .hero::before{background-position:50% 0;background-size:auto 66%}
+  .hero::after{background:linear-gradient(180deg,rgba(13,16,40,.35) 0,rgba(13,16,40,0) 16%,rgba(13,16,40,.1) 32%,rgba(13,16,40,.92) 54%,var(--night) 64%)}
+  .hero .wrap{justify-content:center}
+  .game{grid-template-columns:1fr}
+  .store{min-width:150px}
+  section{padding:48px 0}
+}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer a{color:var(--cream);text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.store{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand serif" href="/">초록골목<small>CHOROKGOLMOK</small></a>
+    <div class="langs" role="group" aria-label="언어 / Language">
+      <button type="button" data-set="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="hero" id="wolhadosa">
+  <div class="wrap">
+    <div class="pitch">
+      <h1 style="margin:0">
+        <img class="logo" src="assets/wolhadosa-logo.webp" width="900" height="384" alt="월하도사 (Moonlit Exorcist)">
+      </h1>
+      <p class="sub serif"><span lang="ko">슬롯 디펜스</span><span lang="en">SLOT DEFENSE</span></p>
+      <p class="tag"><span lang="ko">부적 슬롯을 돌려 요괴 행렬을 막아라</span><span lang="en">Spin the seal slot. Stop the Night Parade.</span></p>
+      <p class="meta"><span lang="ko">한국 요괴 30종 · 무료 · 인터넷 없이도 OK</span><span lang="en">30+ Korean spirits · Free · Plays offline</span></p>
+      <div class="stores">
+        <a class="store" data-game="wolhadosa" data-os="ios" href="https://apps.apple.com/app/id6842366002"><small><span lang="ko">아이폰</span><span lang="en">iPhone · iPad</span></small><b>App Store</b></a>
+        <a class="store" data-game="wolhadosa" data-os="android" href="https://play.google.com/store/apps/details?id=com.kangho.wolhadosa"><small><span lang="ko">안드로이드</span><span lang="en">Android</span></small><b>Google Play</b></a>
+      </div>
+      <p class="note" data-note="wolhadosa"></p>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="serif"><span lang="ko">달이 뜨면, 백 가지 요괴가 몰려온다</span><span lang="en">When the moon rises, a hundred spirits march</span></h2>
+    <p class="lead"><span lang="ko">도사가 되어 부적 슬롯을 돌리세요. 같은 요괴 카드가 겹치면 그 자리에서 합쳐져 더 높은 등급으로 옵니다. 길 위의 요괴가 250마리를 넘기 전에 행렬을 막아야 해요.</span><span lang="en">Play as a young Dosa — a Korean exorcist. Spin the slot of paper seals, match cards to fuse them into higher ranks, and keep the parade under 250 monsters.</span></p>
+    <div class="shots">
+      <img data-shot="1" src="assets/wolhadosa-shot1-ko.webp" width="540" height="960" loading="lazy" alt="부적 슬롯 화면">
+      <img data-shot="2" src="assets/wolhadosa-shot2-ko.webp" width="540" height="960" loading="lazy" alt="요괴 행렬과 싸우는 화면">
+      <img data-shot="3" src="assets/wolhadosa-shot3-ko.webp" width="540" height="960" loading="lazy" alt="편성판 화면">
+      <img data-shot="4" src="assets/wolhadosa-shot4-ko.webp" width="540" height="960" loading="lazy" alt="첫 화면">
+    </div>
+    <ul class="feats">
+      <li><b><span lang="ko">부적 슬롯</span><span lang="en">Seal slot</span></b><span><span lang="ko">카드가 맞으면 합쳐지고, 마음에 안 드는 칸은 다시 돌려요.</span><span lang="en">Matching cards fuse on the spot. Reroll the ones you don't like.</span></span></li>
+      <li><b><span lang="ko">한국 요괴 30종</span><span lang="en">30+ Korean spirits</span></b><span><span lang="ko">도깨비, 구미호, 해태, 저승사자… 요괴마다 고유 스킬.</span><span lang="en">Dokkaebi, Gumiho, Haetae, Jeoseung Saja — each with its own skill.</span></span></li>
+      <li><b><span lang="ko">숨은 조합 28가지</span><span lang="en">28 hidden combos</span></b><span><span lang="ko">짝을 맞추면 청룡·백호부터 단군왕검까지 깨어나요.</span><span lang="en">Pair the right spirits to awaken the Four Guardians and King Dangun.</span></span></li>
+      <li><b><span lang="ko">혼자서, 한 손으로</span><span lang="en">Solo, one-handed</span></b><span><span lang="ko">로그인 없이, 인터넷 없이, 세로 화면으로.</span><span lang="en">No login, no connection needed, portrait play.</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="more" id="moonforge">
+  <div class="wrap">
+    <h2 class="serif"><span lang="ko">초록골목의 다른 게임</span><span lang="en">More from Chorokgolmok</span></h2>
+    <p class="lead"><span lang="ko">초록골목은 한 사람이 운영하는 한국의 인디 게임 스튜디오예요.</span><span lang="en">Chorokgolmok is a one-person indie game studio from South Korea.</span></p>
+    <article class="game">
+      <img class="art" src="assets/moonforge-art.webp" width="1024" height="500" loading="lazy" alt="달빛 대장간">
+      <div class="body">
+        <div class="head">
+          <img src="assets/moonforge-icon.webp" width="256" height="256" loading="lazy" alt="">
+          <h3 class="serif"><span lang="ko">달빛 대장간</span><span lang="en">달빛 대장간 (Moon Forge)</span></h3>
+        </div>
+        <p><span lang="ko">떡이 아니라 검을 찧던 달토끼! 망치 한 번에 +30강까지, 노루 왕의 공물을 막아라.</span><span lang="en">The moon rabbit was never pounding rice cakes — it was forging swords. Hammer your blade up to +30 and stand up to the Deer King.</span></p>
+        <div class="stores">
+          <a class="store ghost" data-game="moonforge" data-os="ios" href="https://apps.apple.com/app/id6837144573"><b>App Store</b></a>
+          <a class="store ghost" data-game="moonforge" data-os="android" href="https://play.google.com/store/apps/details?id=com.kangho.moonforge"><b>Google Play</b></a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Chorokgolmok · 초록골목</span>
+    <a href="/baekgwi-privacy/#support"><span lang="ko">문의</span><span lang="en">Contact &amp; support</span></a>
+    <a href="/baekgwi-privacy/"><span lang="ko">월하도사 개인정보처리방침</span><span lang="en">Moonlit Exorcist privacy policy</span></a>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var root = document.documentElement, S = window.STORES || {};
+  var soon = { ko: '곧 출시', en: 'Coming soon' };
+  var note = { ko: '지금 스토어 심사 중이에요. 곧 만나요!', en: 'In store review now — coming very soon!' };
+  function paint() {
+    var lang = root.getAttribute('data-lang');
+    root.lang = lang;
+    document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === lang); });
+    document.querySelectorAll('img[data-shot]').forEach(function (i) { i.src = 'assets/wolhadosa-shot' + i.dataset.shot + '-' + lang + '.webp'; });
+    var wait = {};
+    document.querySelectorAll('a.store[data-game]').forEach(function (a) {
+      var g = (S[a.dataset.game] || {})[a.dataset.os]; if (!g) return;
+      if (g.live) { a.href = g.url; a.target = '_blank'; a.rel = 'noopener'; }
+      else {
+        wait[a.dataset.game] = 1; a.classList.add('soon'); a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
+        var s = a.querySelector('small'); if (!s) { s = document.createElement('small'); a.prepend(s); }
+        s.textContent = soon[lang];
+      }
+    });
+    document.querySelectorAll('[data-note]').forEach(function (n) { n.textContent = wait[n.dataset.note] ? note[lang] : ''; });
+  }
+  var saved = null; try { saved = localStorage.getItem('cg_lang'); } catch (e) {}
+  root.setAttribute('data-lang', saved || (/^ko/i.test(navigator.language || '') ? 'ko' : 'en'));
+  document.querySelectorAll('.langs button').forEach(function (b) {
+    b.addEventListener('click', function () { root.setAttribute('data-lang', b.dataset.set); try { localStorage.setItem('cg_lang', b.dataset.set); } catch (e) {} paint(); });
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
